@@ -1,0 +1,125 @@
+// Переменные
+$font: "ProximaSoft-Regular", sans-serif;
+$list-img-circle: "smm.jpg", "email.png", "ya-direct.png", "seo.jpg", "cross.jpg";
+
+// Подключение шрифтов
+@font-face {
+    font-family: "ProximaSoft-Regular";
+    src: url("../font/ProximaSoft-Regular.ttf");
+}
+
+// Миксины
+@mixin flexible() {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+// Общие стили
+header {
+    display: flex;
+    justify-content: space-between;
+    height: 15vh;
+
+    .logo {
+        background: url("../img/logo.jpg");
+        background-size: cover;
+        width: 200px;
+    }
+
+    .top {
+        width: unquote("-webkit-calc(100% - 200px)");
+        @include flexible();
+        div {
+            @include flexible();
+            background: #6699CC;
+            flex: 1 1 20%;
+            height: 5vh;
+            font-size: 1.5rem;
+            color: white;
+        }
+    }
+}
+
+.second-row {
+    @include flexible();
+    background: url("../img/logo-marketing.jpg") no-repeat;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/1;
+    background-size: cover;
+    font-family: $font;
+    font-size: 5rem;
+    margin-bottom: 50px;
+}
+
+// Шахматная сетка
+@for $i from 1 to 6 {
+    .repeat-lines#{$i} {
+        display: flex;
+        height: auto;
+        margin: 0 30px;
+
+        .text, .img {
+            flex: 1 1 50%;
+        }
+
+        .text {
+            margin: 0 30px;
+            font-family: $font;
+            font-size: 2rem;
+            font-size: unquote("calc(0.5rem + 2vw)");
+        }
+
+        .img {
+            aspect-ratio: 2/1.5;
+            object-fit: contain;
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        @if $i % 2 == 0 {
+            flex-direction: row-reverse;
+        }
+    }
+}
+
+// Картинки внизу
+$j: 1;
+.circle-line {
+    display: flex;
+    justify-content: space-around;
+    @each $i in $list-img-circle {
+        .circle#{$j} {
+            aspect-ratio: 1/1;
+            flex: 0 0 15vw;
+            background: url("../img/" + $i) no-repeat;
+            background-size: cover;
+            border-radius: 150px;
+            border: 3px solid rgb(235, 20, 181);
+            box-shadow: 2px 2px 3px #66FFFF;
+        }
+        $j: $j + 1;
+    }
+}
+
+// Адаптив
+@media (max-width: 800px) {
+    .hamburger-menu {
+        display: block;
+    }
+    header {
+        display: none;
+    }
+    @for $i from 1 to 6 {
+        .repeat-lines#{$i} {
+            display: flex;
+            flex-direction: column;
+            margin: 30px;
+            border: 3px solid black;
+            border-radius: 10px;
+        }
+    }
+}
