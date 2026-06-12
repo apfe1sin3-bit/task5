@@ -1,21 +1,20 @@
-// Переменные
-$font: "ProximaSoft-Regular", sans-serif;
+
 $list-img-circle: "smm.jpg", "email.png", "ya-direct.png", "seo.jpg", "cross.jpg";
 
-// Подключение шрифтов
-@font-face {
-    font-family: "ProximaSoft-Regular";
-    src: url("../font/ProximaSoft-Regular.ttf");
-}
 
-// Миксины
+@font-face {
+    font-family: "fontawesome-webfont";
+    src: url("../font/fontawesome-webfont.ttf");
+}
+$font: "fontawesome-webfont", sans-serif;
+
 @mixin flexible() {
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-// Общие стили
+
 header {
     display: flex;
     justify-content: space-between;
@@ -43,17 +42,17 @@ header {
 
 .second-row {
     @include flexible();
-    background: url("../img/logo-marketing.jpg") no-repeat;
+    background: url("../img/logo-marketing.jpg") no-repeat center;
     width: 100%;
     height: auto;
     aspect-ratio: 3/1;
-    background-size: cover;
+    background-size: contain;
     font-family: $font;
     font-size: 5rem;
     margin-bottom: 50px;
 }
 
-// Шахматная сетка
+
 @for $i from 1 to 6 {
     .repeat-lines#{$i} {
         display: flex;
@@ -86,7 +85,6 @@ header {
     }
 }
 
-// Картинки внизу
 $j: 1;
 .circle-line {
     display: flex;
@@ -105,7 +103,6 @@ $j: 1;
     }
 }
 
-// Адаптив
 @media (max-width: 800px) {
     .hamburger-menu {
         display: block;
